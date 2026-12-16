@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WisePunt — Log every bet to your own Google Sheet</title>
+  <meta name="description" content="Send a photo of your bet slip, check the details, and it lands in your own Google Sheet. Track stakes, results and profit without the admin. First 50 bets free, then £10/month." />
+  <meta name="theme-color" content="#0B1410" />
+  <link rel="canonical" href="https://www.wisepunt.co.uk/log-bets" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WisePunt" />
+  <meta property="og:url" content="https://www.wisepunt.co.uk/log-bets" />
+  <meta property="og:title" content="WisePunt Bet Tracker: log bets from a photo of your slip" />
+  <meta property="og:description" content="Send a photo of your bet slip, check the details, and it lands in your own Google Sheet. Track stakes, results and profit without the admin. First 50 bets free, then £10/month." />
+  <meta property="og:image" content="https://www.wisepunt.co.uk/og-log-bets.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WisePunt Bet Tracker: log bets from a photo of your slip" />
+  <meta name="twitter:description" content="Send a photo of your bet slip, check the details, and it lands in your own Google Sheet. Track stakes, results and profit without the admin. First 50 bets free, then £10/month." />
+  <meta name="twitter:image" content="https://www.wisepunt.co.uk/og-log-bets.png?v=2" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css?v=20261121xfollow" />
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.wisepunt.co.uk/#org", "name": "WisePunt", "alternateName": "WisePunt (wisepunt.co.uk)", "url": "https://www.wisepunt.co.uk/", "logo": "https://www.wisepunt.co.uk/apple-touch-icon.png", "email": "support@wisepunt.co.uk", "sameAs": ["https://x.com/WisePuntUK", "https://t.me/wisepuntfree", "https://t.me/WisePuntBot"]}, {"@type": "SoftwareApplication", "name": "WisePunt Bet Tracker", "url": "https://www.wisepunt.co.uk/log-bets", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, Telegram", "offers": {"@type": "Offer", "price": "10", "priceCurrency": "GBP", "description": "per month"}, "publisher": {"@id": "https://www.wisepunt.co.uk/#org"}}]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="logo" href="/" aria-label="WisePunt home">
+        <svg class="logo__mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0F1C16"/>
+          <g transform="translate(16,16.5) rotate(-8) translate(-16,-16.5)">
+            <rect x="7" y="5" width="18" height="22" rx="2.2" fill="#E8EDE8"/>
+            <path d="M11.5 5 V27" stroke="#0B1410" stroke-opacity="0.2" stroke-width="0.9" stroke-dasharray="1.6 2.2"/>
+            <circle cx="9.4" cy="10.5" r="0.9" fill="#0B1410" fill-opacity="0.18"/>
+            <circle cx="9.4" cy="16" r="0.9" fill="#0B1410" fill-opacity="0.18"/>
+            <circle cx="9.4" cy="21.5" r="0.9" fill="#0B1410" fill-opacity="0.18"/>
+            <path d="M14 12.2 L15.6 17.5 L17.2 12.2 L18.8 17.5 L20.4 12.2" stroke="#0B1410" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M14 20 H22" stroke="#C6A45A" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M14 23 H19.5" stroke="#7A9A86" stroke-width="1" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span class="logo__word">WisePunt</span>
+      </a>
+
+      <nav aria-label="Primary">
+                <ul class="nav__links">
+          <li><a href="/results">Results</a></li>
+          <li><a href="/calculator">Calculator</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a class="nav__login" href="https://app.wisepunt.co.uk/">Log in</a></li>
+          <li><a class="nav__cta" href="https://buy.stripe.com/6oUdR94tw2Vc4Z87Gw8ww02" target="_blank" rel="noopener noreferrer">Subscribe</a></li>
+        </ul>
+      </nav>
+
+      <a class="nav__login nav__login--mobile" href="https://app.wisepunt.co.uk/">Log in</a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="container nav__drawer" id="nav-drawer" hidden>
+      <ul>
+        <li><a href="/results">Results</a></li>
+        <li><a href="/log-bets">Bet tracker</a></li>
+        <li><a href="/calculator">Calculator</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="https://app.wisepunt.co.uk/">Log in</a></li>
+        <li><a href="https://buy.stripe.com/6oUdR94tw2Vc4Z87Gw8ww02" target="_blank" rel="noopener noreferrer">Subscribe</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="lb-hero">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Bet tracking · your own Google Sheet</p>
+          <h1>Every bet tracked. None of the admin.</h1>
+          <p class="hero__lede">
+            Snap your bet slip, check the details, and it's added to your own Google Sheet.
+            See your stakes, results and profit in one place, without typing a thing.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://t.me/WisePuntBot" target="_blank" rel="noopener noreferrer">Log 50 bets free</a>
+            <a class="btn btn--ghost" href="#how">How it works</a>
+          </div>
+          <p class="hero__note">Then £10/month. Cancel anytime.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="how">
+      <div class="container">
+        <div class="ledger-flow" aria-label="From bet slip to Google Sheet">
+          <div class="ledger-flow__panel ledger-flow__panel--slip">
+            <div class="slip-card">
+              <div class="slip-card__top">
+                <span class="slip-card__brand">Bet365</span>
+                <span class="slip-card__badge">Placed</span>
+              </div>
+              <p class="slip-card__sel">Nightingale Run</p>
+              <p class="slip-card__meta">Newmarket 15:35 · Each-way</p>
+              <div class="slip-card__grid">
+                <span>Odds</span><strong>8.00</strong>
+                <span>Stake</span><strong>£30 EW</strong>
+                <span>Places</span><strong>1/5 · 3</strong>
+              </div>
+              <p class="slip-card__hint">Photo or typed details</p>
+            </div>
+            <p class="ledger-flow__caption">1 · Bet slip</p>
+          </div>
+
+          <div class="ledger-flow__arrow" aria-hidden="true">
+            <span class="ledger-flow__arrow-label">Confirm</span>
+            <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 12h40M34 4l10 8-10 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="ledger-flow__panel ledger-flow__panel--sheet">
+            <div class="sheet-card">
+              <div class="sheet-card__bar">
+                <span class="sheet-card__dot"></span>
+                <span class="sheet-card__title">My WisePunt sheet · Bets</span>
+              </div>
+              <table class="sheet-card__table">
+                <thead>
+                  <tr>
+                    <th>Horse</th>
+                    <th>Meeting</th>
+                    <th>Stake</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="sheet-card__row--new">
+                    <td>Nightingale Run</td>
+                    <td>Newmarket</td>
+                    <td>£30 EW</td>
+                    <td><span class="sheet-card__pending">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td class="sheet-card__muted">…</td>
+                    <td class="sheet-card__muted">…</td>
+                    <td class="sheet-card__muted">…</td>
+                    <td class="sheet-card__muted">…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="ledger-flow__caption">2 · Your Google Sheet</p>
+          </div>
+        </div>
+        <div class="steps steps--3" style="margin-top:2.5rem">
+          <article class="step">
+            <span class="step__num">1</span>
+            <h3>Snap the slip</h3>
+            <p>Send a screenshot or photo in Telegram, or upload it in the web app. You can type it in too.</p>
+          </article>
+          <article class="step">
+            <span class="step__num">2</span>
+            <h3>Check the details</h3>
+            <p>We read the horse, odds, stake and each-way terms. Nothing is saved until you confirm.</p>
+          </article>
+          <article class="step">
+            <span class="step__num">3</span>
+            <h3>See where you stand</h3>
+            <p>The bet sits on your sheet as pending until it's settled. Your running profit is on your My bets page.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="pricing pricing--two" id="subscribe">
+          <article class="price-card price-card--featured">
+            <p class="price-card__plan">Full package</p>
+            <p class="price-card__amount">£25<span>/month</span></p>
+            <p class="price-card__blurb"><strong>7-day free trial.</strong> Cancel before it ends and you pay nothing.</p>
+            <ul>
+              <li>Each-way value alerts for UK &amp; Irish racing</li>
+              <li>Suggested stakes (Kelly staking)</li>
+              <li>Picks sent to you on Telegram, or in the web app</li>
+              <li>Everything in the bet tracker</li>
+            </ul>
+            <a class="btn btn--primary btn--block" href="https://buy.stripe.com/6oUdR94tw2Vc4Z87Gw8ww02" target="_blank" rel="noopener noreferrer">Start 7-day free trial</a>
+            <p class="price-card__note">
+              Secure checkout with Stripe. By subscribing you agree to our <a href="/terms">Terms</a>.
+              <a href="https://billing.stripe.com/p/login/8x29AT9NQ3Zgajs9OE8ww00" rel="noopener noreferrer" target="_blank">Manage or cancel</a> anytime.
+            </p>
+          </article>
+          <article class="price-card">
+            <p class="price-card__plan">Bet tracker</p>
+            <p class="price-card__amount">£10<span>/month</span></p>
+            <p class="price-card__blurb"><strong>First 50 bets free.</strong> Then £10/month. No card needed to start; cancel any time.</p>
+            <ul>
+              <li>Log bets from a slip photo or screenshot</li>
+              <li>Your own Google Sheet, which you keep</li>
+              <li>Bets settled for you, with profit and ROI at a glance</li>
+            </ul>
+            <a class="btn btn--primary btn--block" href="https://t.me/WisePuntBot" target="_blank" rel="noopener noreferrer">Log 50 bets free</a>
+            <p class="price-card__note">
+              Secure checkout with Stripe. By subscribing you agree to our <a href="/terms">Terms</a>.
+              <a href="https://billing.stripe.com/p/login/8x29AT9NQ3Zgajs9OE8ww00" rel="noopener noreferrer" target="_blank">Manage or cancel</a> anytime.
+            </p>
+          </article>
+        </div>
+        <p class="disclaimer">Gambling involves risk. Stake only what you can afford to lose. 18+ only.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a class="logo" href="/">
+            <svg class="logo__mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0F1C16"/>
+          <g transform="translate(16,16.5) rotate(-8) translate(-16,-16.5)">
+            <rect x="7" y="5" width="18" height="22" rx="2.2" fill="#E8EDE8"/>
+            <path d="M11.5 5 V27" stroke="#0B1410" stroke-opacity="0.2" stroke-width="0.9" stroke-dasharray="1.6 2.2"/>
+            <circle cx="9.4" cy="10.5" r="0.9" fill="#0B1410" fill-opacity="0.18"/>
+            <circle cx="9.4" cy="16" r="0.9" fill="#0B1410" fill-opacity="0.18"/>
+            <circle cx="9.4" cy="21.5" r="0.9" fill="#0B1410" fill-opacity="0.18"/>
+            <path d="M14 12.2 L15.6 17.5 L17.2 12.2 L18.8 17.5 L20.4 12.2" stroke="#0B1410" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M14 20 H22" stroke="#C6A45A" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M14 23 H19.5" stroke="#7A9A86" stroke-width="1" stroke-linecap="round"/>
+          </g>
+        </svg>
+            <span class="logo__word">WisePunt</span>
+          </a>
+          <p class="footer__tag">Each-way value alerts for UK &amp; Irish racing — only when the numbers say yes.</p>
+          <p class="footer__identity">WisePunt (trading as WisePunt) · <a href="mailto:support@wisepunt.co.uk">support@wisepunt.co.uk</a> · <a href="https://www.wisepunt.co.uk">www.wisepunt.co.uk</a></p>
+        </div>
+        <div class="footer__col">
+          <nav class="footer__nav" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/results">Results</a>
+            <a href="/calculator">Calculator</a>
+            <a href="/terms">Terms</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/contact">Contact</a>
+            <a href="https://billing.stripe.com/p/login/8x29AT9NQ3Zgajs9OE8ww00" rel="noopener noreferrer" target="_blank">Manage billing</a>
+            <a href="/faq">FAQ</a>
+            <a href="/compare">Compare</a>
+            <a href="/guides/what-is-each-way-value">Each-way value guide</a>
+          </nav>
+          <p class="footer__legal">
+            WisePunt provides informational racing alerts only. This is not financial advice.
+            Gambling involves risk and can be addictive. Please gamble responsibly. 18+ only.
+            For help, visit <a href="https://www.begambleaware.org" rel="noopener noreferrer">BeGambleAware.org</a>.
+          </p>
+        </div>
+      </div>
+      <p class="footer__social"><a href="https://x.com/WisePuntUK" rel="noopener noreferrer" target="_blank"><svg class="footer__x-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.727-8.835L1.254 2.25H8.08l4.259 5.888zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow us on X</a></p>
+      <p class="footer__copy">© 2026 WisePunt. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav__toggle');
+      var drawer = document.getElementById('nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var open = drawer.classList.toggle('is-open');
+          drawer.hidden = !open;
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        });
+        drawer.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            drawer.classList.remove('is-open');
+            drawer.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Open menu');
+          });
+        });
+      }
+
+      function highlightSample() {
+        var el = document.getElementById('sample');
+        if (!el) return;
+        el.classList.remove('is-flash');
+        void el.offsetWidth;
+        el.classList.add('is-flash');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      document.querySelectorAll('[data-scroll-to="sample"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          highlightSample();
+          if (history.replaceState) history.replaceState(null, '', '#sample');
+        });
+      });
+
+      if (location.hash === '#sample') {
+        window.addEventListener('load', function () {
+          setTimeout(highlightSample, 50);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
